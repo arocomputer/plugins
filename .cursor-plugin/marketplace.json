@@ -8,8 +8,8 @@
   },
   "plugins": [
     {
-      "name": "writings",
-      "source": "./writings",
+      "name": "writing",
+      "source": "./writing",
       "description": "Write or rewrite prose the way a person would say it to the reader, and cut what the reader doesn't need."
     },
     {
