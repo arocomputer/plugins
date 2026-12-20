@@ -34,10 +34,10 @@ manifests give.
   them. It holds nothing about one repository either: what differs per
   repository goes in that repository's `AGENTS.md`, under a heading the skill
   names.
-- Write a skill the way `writings/` reads: the job first, the usual failure,
+- Write a skill the way `writing/` reads: the job first, the usual failure,
   the steps, then what to reply. Keep only lines that change a decision.
 - Don't copy another author's skill in. Depend on it and say so in the README,
-  as `writings` does with pstack's `unslop`.
+  as `writing` does with pstack's `unslop`.
 - Record what changed under `## Unreleased` in the plugin's changelog.
 - Use a `<type>/<slug>` branch, sign off commits and ship through a pull
   request. Leave merging to the owner.

@@ -4,7 +4,7 @@ name: release
 # on main for the commit that adds it. To release a plugin, rename
 # "## Unreleased" to "## vX.Y.Z" in its changelog and set the same version in
 # both of its manifests, in a pull request; merging it is the release. The
-# version is tagged <plugin>/vX.Y.Z (writings/v1.0.0) on that commit and released
+# version is tagged <plugin>/vX.Y.Z (writing/v1.0.0) on that commit and released
 # with its changelog section as the notes. Versions already tagged are left
 # alone, so every other push to main stops at the first job.
 
