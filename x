@@ -16,6 +16,10 @@ run_test() {
     [ -e "$file" ] || continue
     node --experimental-strip-types --disable-warning=ExperimentalWarning --test "$file"
   done
+  for folder in */skills/*/tests; do
+    ls "$folder"/test_*.py >/dev/null 2>&1 || continue
+    (cd "$folder" && python3 -m unittest discover -q -p 'test_*.py')
+  done
 }
 
 case ${1:-help} in

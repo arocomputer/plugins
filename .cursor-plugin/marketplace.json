@@ -21,6 +21,11 @@
       "name": "isometric",
       "source": "./isometric",
       "description": "Draw a machine, a device, an enclosure or a board as an isometric line drawing in SVG, with every point computed by the plugin's kernel."
+    },
+    {
+      "name": "demo",
+      "source": "./demo",
+      "description": "Show how a change will look and feel as a small demo you can run, with made-up content, before anyone builds it."
     }
   ]
 }

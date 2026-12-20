@@ -7,6 +7,7 @@ Plugins for coding agents, from [Aro](https://aro.computer). Each one is a folde
 | [`writing`](writing/) | Write or rewrite prose the way a person would say it to the reader, and cut what the reader doesn't need. |
 | [`decomment`](decomment/) | Cut needless comments from a diff with a fresh read-only reviewer, fix what they were hiding, and turn claimed constraints into code, tests or lint. |
 | [`isometric`](isometric/) | Draw a machine, a device, an enclosure or a board as an isometric line drawing in SVG, with every point computed by the plugin's kernel. |
+| [`demo`](demo/) | Show how a change will look and feel as a small demo you can run, with made-up content, before anyone builds it. |
 
 ## Install
 
