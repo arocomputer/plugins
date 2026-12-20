@@ -17,13 +17,20 @@ In Claude Code, add the catalog once, then install a plugin by name:
 /plugin install writings@aro
 ```
 
-Codex, OpenCode, Pi and Cursor read skills from a repository's `.agents/skills/` folder. Copy a plugin's `skills/<name>/` folder there, or let the [`skills` action](https://github.com/arocomputer/actions/tree/main/skills) copy it and keep it up to date.
+In Codex, do the same from a terminal. Codex reads the catalog Claude Code does:
+
+```
+codex plugin marketplace add arocomputer/plugins
+codex plugin add writings@aro
+```
+
+OpenCode, Pi and Cursor read skills from a repository's `.agents/skills/` folder, and so does Codex. Copy a plugin's `skills/<name>/` folder there, or let the [`skills` action](https://github.com/arocomputer/actions/tree/main/skills) copy it and keep it up to date. That also gives everyone who works in the repository the same version.
 
 ## What a plugin holds
 
 ```
 writings/
-  .claude-plugin/plugin.json   the manifest Claude Code reads
+  .claude-plugin/plugin.json   the manifest Claude Code and Codex read
   .cursor-plugin/plugin.json   the manifest Cursor reads
   README.md                    what it includes, when to use it, what it needs
   CHANGELOG.md                 what changed, by version

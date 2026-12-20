@@ -23,7 +23,14 @@ In Claude Code:
 /plugin install writings@aro
 ```
 
-For Codex, OpenCode, Pi and Cursor, copy `skills/writings/` into your repository's `.agents/skills/`. The [`skills` action](https://github.com/arocomputer/actions/tree/main/skills) keeps that copy in step with this repository.
+In Codex:
+
+```
+codex plugin marketplace add arocomputer/plugins
+codex plugin add writings@aro
+```
+
+For OpenCode, Pi and Cursor, or to pin one version for a whole repository, copy `skills/writings/` into your repository's `.agents/skills/`. The [`skills` action](https://github.com/arocomputer/actions/tree/main/skills) keeps that copy in step with this repository.
 
 ## License
 
