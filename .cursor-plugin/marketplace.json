@@ -1,0 +1,26 @@
+{
+  "name": "aro",
+  "owner": {
+    "name": "Aro"
+  },
+  "metadata": {
+    "description": "Aro's plugins for coding agents. Install the ones you want."
+  },
+  "plugins": [
+    {
+      "name": "writings",
+      "source": "./writings",
+      "description": "Write or rewrite prose the way a person would say it to the reader, and cut what the reader doesn't need."
+    },
+    {
+      "name": "decomment",
+      "source": "./decomment",
+      "description": "Cut needless comments from a diff with a fresh read-only reviewer, fix what they were hiding, and turn claimed constraints into code, tests or lint."
+    },
+    {
+      "name": "isometric",
+      "source": "./isometric",
+      "description": "Draw a machine, a device, an enclosure or a board as an isometric line drawing in SVG, with every point computed by the plugin's kernel."
+    }
+  ]
+}

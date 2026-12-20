@@ -1,0 +1,20 @@
+{
+  "name": "decomment",
+  "displayName": "Decomment",
+  "version": "0.0.0",
+  "description": "Cut needless comments from a diff with a fresh read-only reviewer, fix what they were hiding, and turn claimed constraints into code, tests or lint.",
+  "author": {
+    "name": "Aro"
+  },
+  "homepage": "https://github.com/arocomputer/plugins/tree/main/decomment",
+  "repository": "https://github.com/arocomputer/plugins",
+  "license": "MIT",
+  "keywords": [
+    "comments",
+    "review",
+    "cleanup",
+    "refactoring"
+  ],
+  "category": "developer-tools",
+  "skills": "./skills/"
+}

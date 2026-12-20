@@ -1,0 +1,42 @@
+# Aro plugins
+
+Plugins for coding agents, from [Aro](https://aro.computer). Each one is a folder at the root of this repository, with its own manifest, license and changelog. Install the ones you want.
+
+| Plugin | What it does |
+| --- | --- |
+| [`writings`](writings/) | Write or rewrite prose the way a person would say it to the reader, and cut what the reader doesn't need. |
+| [`decomment`](decomment/) | Cut needless comments from a diff with a fresh read-only reviewer, fix what they were hiding, and turn claimed constraints into code, tests or lint. |
+| [`isometric`](isometric/) | Draw a machine, a device, an enclosure or a board as an isometric line drawing in SVG, with every point computed by the plugin's kernel. |
+
+## Install
+
+In Claude Code, add the catalog once, then install a plugin by name:
+
+```
+/plugin marketplace add arocomputer/plugins
+/plugin install writings@aro
+```
+
+Codex, OpenCode, Pi and Cursor read skills from a repository's `.agents/skills/` folder. Copy a plugin's `skills/<name>/` folder there, or let the [`skills` action](https://github.com/arocomputer/actions/tree/main/skills) copy it and keep it up to date.
+
+## What a plugin holds
+
+```
+writings/
+  .claude-plugin/plugin.json   the manifest Claude Code reads
+  .cursor-plugin/plugin.json   the manifest Cursor reads
+  README.md                    what it includes, when to use it, what it needs
+  CHANGELOG.md                 what changed, by version
+  LICENSE
+  skills/writings/SKILL.md     the skill, with any scripts and tests beside it
+```
+
+A skill names no tool that only one agent has, so one folder serves every agent.
+
+## Contributing
+
+Run `./x check` before you open a pull request. It checks every manifest and catalog entry, every skill's front matter and links, and runs the tests. To add a plugin, copy the smallest one, `writings/`, and add it to both catalogs and the table above.
+
+## License
+
+[MIT](LICENSE). Each plugin carries its own copy.

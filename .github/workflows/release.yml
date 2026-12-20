@@ -1,0 +1,76 @@
+name: release
+
+# Releases each plugin whose CHANGELOG.md gained a version, once CI has passed
+# on main for the commit that adds it. To release a plugin, rename
+# "## Unreleased" to "## vX.Y.Z" in its changelog and set the same version in
+# both of its manifests, in a pull request; merging it is the release. The
+# version is tagged <plugin>/vX.Y.Z (writings/v1.0.0) on that commit and released
+# with its changelog section as the notes. Versions already tagged are left
+# alone, so every other push to main stops at the first job.
+
+on:
+  workflow_run: # zizmor: ignore[dangerous-triggers] -- runs only after CI passed on a push to main, on main's own commit
+    workflows: [ci]
+    types: [completed]
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  pending:
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      versions: ${{ steps.pending.outputs.versions }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - id: pending
+        run: |
+          set -euo pipefail
+          python3 scripts/plugins.py pending > "$RUNNER_TEMP/pending"
+          [ -s "$RUNNER_TEMP/pending" ] || echo "No plugin has a new version."
+          {
+            echo 'versions<<EOF'
+            cat "$RUNNER_TEMP/pending"
+            echo EOF
+          } >> "$GITHUB_OUTPUT"
+
+  release:
+    needs: pending
+    if: needs.pending.outputs.versions != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          persist-credentials: false
+      - name: Release each new version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
+          VERSIONS: ${{ needs.pending.outputs.versions }}
+        run: |
+          set -euo pipefail
+          while read -r plugin version <&3; do
+            tag="$plugin/$version"
+            awk -v v="## $version" '$0 == v {on = 1; next} /^## / {on = 0} on' "$plugin/CHANGELOG.md" > "$RUNNER_TEMP/notes.md"
+            gh release create "$tag" --target "$SHA" --title "$tag" --notes-file "$RUNNER_TEMP/notes.md"
+          done 3<<< "$VERSIONS"

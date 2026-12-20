@@ -1,0 +1,19 @@
+{
+  "name": "writings",
+  "version": "0.0.0",
+  "description": "Write or rewrite prose the way a person would say it to the reader, and cut what the reader doesn't need.",
+  "author": {
+    "name": "Aro"
+  },
+  "homepage": "https://github.com/arocomputer/plugins/tree/main/writings",
+  "repository": "https://github.com/arocomputer/plugins",
+  "license": "MIT",
+  "keywords": [
+    "writing",
+    "changelog",
+    "release-notes",
+    "readme",
+    "docs"
+  ],
+  "skills": "./skills/"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "isometric",
+  "version": "0.0.0",
+  "description": "Draw a machine, a device, an enclosure or a board as an isometric line drawing in SVG, with every point computed by the plugin's kernel.",
+  "author": {
+    "name": "Aro"
+  },
+  "homepage": "https://github.com/arocomputer/plugins/tree/main/isometric",
+  "repository": "https://github.com/arocomputer/plugins",
+  "license": "MIT",
+  "keywords": [
+    "svg",
+    "isometric",
+    "drawing",
+    "illustration",
+    "diagram"
+  ],
+  "skills": "./skills/"
+}
