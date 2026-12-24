@@ -12,7 +12,7 @@ Use it on a changelog, release notes, a README, a docs page or a pull request de
 
 ## What it needs
 
-`writing` finishes by running `unslop`, which cuts AI tells. That skill is Lauren Tan's, from [pstack](https://github.com/cursor/plugins/tree/main/pstack). Install pstack too, or keep a copy of its `unslop` skill in your repository.
+`writing` finishes by running `unslop`, which cuts AI tells. Install the `unslop` plugin from this catalog; it is based on [pstack's unslop](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan.
 
 ## Install
 
