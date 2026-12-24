@@ -4,15 +4,15 @@ Cut needless comments from a diff with a fresh read-only reviewer, fix what they
 
 ## What it includes
 
-- `decomment`: starts a read-only reviewer that has never seen the code, gives it a short list of comments worth keeping, and acts on its report. It deletes the rest, fixes the workarounds those comments excused, and offers a type, a check, a test or a lint rule for each `do not remove`.
+- `decomment`: does a fresh review that has never seen the change, keeps a short list of comments worth keeping, and acts on its own report. It deletes the rest, fixes the workarounds those comments excused, and offers a type, a check, a test or a lint rule for each `do not remove`.
 
 ## When to use it
 
-Use it before review, or when asked to clean up comments. Type `/decomment`. With nothing named, it takes your diff against `main`.
+Use it before review, or when asked to clean up comments. Type `/decomment`. With nothing named, it takes your change against the base branch, default `main`.
 
 ## What it needs
 
-The reviewer runs through [Ask](https://aro.computer/ask). Without Ask, the agent rereads the files itself.
+It needs nothing beyond the agent; the fresh review is done by reading the scoped files again.
 
 Two things differ per repository: what it can't change, and the checks to run. Put them in your `AGENTS.md` under a `Decomment` heading:
 

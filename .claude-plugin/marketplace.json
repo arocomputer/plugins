@@ -15,7 +15,12 @@
     {
       "name": "decomment",
       "source": "./decomment",
-      "description": "Cut needless comments from a diff with a fresh read-only reviewer, fix what they were hiding, and turn claimed constraints into code, tests or lint."
+      "description": "Cut needless comments from a change with a fresh review, fix what they were hiding, and turn claimed constraints into code, tests or lint."
+    },
+    {
+      "name": "unslop",
+      "source": "./unslop",
+      "description": "Cut AI tells from any writing and make it read like a person wrote it."
     },
     {
       "name": "isometric",

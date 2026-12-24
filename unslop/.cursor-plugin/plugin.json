@@ -1,0 +1,20 @@
+{
+  "name": "unslop",
+  "displayName": "Unslop",
+  "version": "0.0.0",
+  "description": "Cut AI tells from any writing and make it read like a person wrote it.",
+  "author": {
+    "name": "Aro"
+  },
+  "homepage": "https://github.com/arocomputer/plugins/tree/main/unslop",
+  "repository": "https://github.com/arocomputer/plugins",
+  "license": "MIT",
+  "keywords": [
+    "writing",
+    "editing",
+    "prose",
+    "ai"
+  ],
+  "category": "developer-tools",
+  "skills": "./skills/"
+}

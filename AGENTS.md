@@ -36,8 +36,9 @@ manifests give.
   names.
 - Write a skill the way `writing/` reads: the job first, the usual failure,
   the steps, then what to reply. Keep only lines that change a decision.
-- Don't copy another author's skill in. Depend on it and say so in the README,
-  as `writing` does with pstack's `unslop`.
+- Don't copy another author's skill in without its license and credit. Prefer depending on
+  it and saying so in the README; an adapted plugin keeps the original author's LICENSE
+  and credit, as `unslop` does with pstack's skill.
 - Record what changed under `## Unreleased` in the plugin's changelog.
 - Use a `<type>/<slug>` branch, sign off commits and ship through a pull
   request. Leave merging to the owner.
