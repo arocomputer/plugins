@@ -23,6 +23,11 @@
       "description": "Cut AI tells from any writing and make it read like a person wrote it."
     },
     {
+      "name": "optimize",
+      "source": "./optimize",
+      "description": "Find the most direct way code can do its job, prove it with a measurement, and make the change."
+    },
+    {
       "name": "isometric",
       "source": "./isometric",
       "description": "Draw a machine, a device, an enclosure or a board as an isometric line drawing in SVG, with every point computed by the plugin's kernel."
