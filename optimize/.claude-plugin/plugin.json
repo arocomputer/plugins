@@ -1,6 +1,6 @@
 {
   "name": "optimize",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "Find the most direct way code can do its job, prove it with a measurement, and make the change.",
   "author": {
     "name": "Aro"
